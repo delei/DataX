@@ -26,7 +26,9 @@ DataX本身作为数据同步框架，将不同数据源的同步抽象为从源
 
 # Quick Start
 
-##### Download [DataX下载地址](https://datax-opensource.oss-cn-hangzhou.aliyuncs.com/202308/datax.tar.gz)
+##### Download：[Releases](https://github.com/alibaba/DataX/releases) 页面下载最新 `datax.tar.gz`
+
+> 历史版本仍可从 `https://datax-opensource.oss-cn-hangzhou.aliyuncs.com/<版本目录>/datax.tar.gz` 获取。
 
 
 ##### 请点击：[Quick Start](https://github.com/alibaba/DataX/blob/master/userGuid.md)
@@ -47,7 +49,27 @@ DataX 的版本号由两部分组成：**大版本 + 日期小版本**。
 
 - 因此**不存在名为 `3.0` 的 tag，也不存在 `3.0` 分支**。要找 3.0 的代码，直接用 `master`（最新小版本）或任意一个日期 tag（指定某个小版本）。
 - **`master` 是唯一的开发分支**，不保留历史特性分支。判断版本请看 tag 与 [Releases](https://github.com/alibaba/DataX/releases)，不要用分支名判断。
-- 发布包（含全部插件依赖）从 [DataX下载地址](https://datax-opensource.oss-cn-hangzhou.aliyuncs.com/202308/datax.tar.gz) 获取；
+
+### tag（日期）与版本号（3.0.x）是两套体系
+
+| 用途 | 形式 | 出现在哪里 |
+|---|---|---|
+| 标记代码位置 | `datax_vYYYYMM` | git tag、Release 的 tag 名 |
+| 用户看到的版本 | `3.0.x` | Release 标题、`bin/datax.py` 打印的横幅 |
+
+之所以不把 tag 改成 `v3.0.x`：已有的 7 个 tag 全部是日期命名，改掉会让历史外链失效；
+而用户真正需要的「我下载的是哪个版本」由版本号和 Release 标题回答即可。
+
+`x` 随每次发布递增。版本号在构建时注入（`-Ddatax.version=3.0.x`），
+因此**从源码自行构建出的横幅可能与官方发布版不同**：
+
+```bash
+mvn -Ddatax.version=3.0.1 -U clean package assembly:assembly -Dmaven.test.skip=true
+```
+
+不带该参数时版本号是 `3.0`，与历史行为一致。
+
+- 发布包（含全部插件依赖）从 [Releases](https://github.com/alibaba/DataX/releases) 下载 `datax.tar.gz`；
   需要其它小版本时，切到对应 tag 自行构建：
 
   ```bash
@@ -61,7 +83,7 @@ DataX 的版本号由两部分组成：**大版本 + 日期小版本**。
 
 # Support Data Channels 
 
-DataX目前已经有了比较全面的插件体系，主流的RDBMS数据库、NOSQL、大数据计算系统都已经接入，目前支持数据如下图，详情请点击：[DataX数据源参考指南](https://github.com/alibaba/DataX/wiki/DataX-all-data-channels)
+DataX目前已经有了比较全面的插件体系，主流的RDBMS数据库、NOSQL、大数据计算系统都已经接入，目前支持数据如下图，详情请点击：[DataX数据源参考指南](https://github.com/alibaba/DataX/blob/master/README.md#support-data-channels)
 
 | 类型               | 数据源                          | Reader(读) | Writer(写) |                                                                                                                       文档                                                                                                                       |
 |--------------|---------------------------|:---------:|:---------:|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
@@ -108,7 +130,7 @@ DataX目前已经有了比较全面的插件体系，主流的RDBMS数据库、N
 
 # 阿里云DataWorks数据集成
 
-目前DataX的已有能力已经全部融和进阿里云的数据集成，并且比DataX更加高效、安全，同时数据集成具备DataX不具备的其它高级特性和功能。可以理解为数据集成是DataX的全面升级的商业化用版本，为企业可以提供稳定、可靠、安全的数据传输服务。与DataX相比，数据集成主要有以下几大突出特点：
+目前DataX的已有能力已经全部融和进阿里云的数据集成，并且比DataX更加高效、安全，同时数据集成具备DataX不具备的其它高级特性和功能。可以理解为数据集成是DataX的全面升级的商业化版本，为企业可以提供稳定、可靠、安全的数据传输服务。与DataX相比，数据集成主要有以下几大突出特点：
 
 支持实时同步：
 

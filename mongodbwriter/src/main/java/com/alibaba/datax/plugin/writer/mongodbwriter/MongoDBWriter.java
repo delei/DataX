@@ -49,11 +49,7 @@ public class MongoDBWriter extends Writer{
             this.password = originalConfig.getString(KeyConstant.MONGO_USER_PASSWORD);
             String database = originalConfig.getString(KeyConstant.MONGO_DB_NAME);
             String authDb = originalConfig.getString(KeyConstant.MONGO_AUTHDB, database);
-            if(!Strings.isNullOrEmpty(userName) && !Strings.isNullOrEmpty(password)) {
-                this.mongoClient = MongoUtil.initCredentialMongoClient(this.originalConfig,userName,password,authDb);
-            } else {
-                this.mongoClient = MongoUtil.initMongoClient(this.originalConfig);
-            }
+            this.mongoClient = MongoUtil.createMongoClient(this.originalConfig, userName, password, authDb);
         }
 
         @Override
@@ -169,6 +165,9 @@ public class MongoDBWriter extends Writer{
                 for(int i = 0; i < record.getColumnNumber(); i++) {
 
                     String type = columnMeta.getJSONObject(i).getString(KeyConstant.COLUMN_TYPE);
+                    if(type==null) {
+                        type = "string";
+                    }
                     //空记录处理
                     if (Strings.isNullOrEmpty(record.getColumn(i).asString())) {
                         if (KeyConstant.isArrayType(type.toLowerCase())) {
@@ -334,11 +333,7 @@ public class MongoDBWriter extends Writer{
             this.password = writerSliceConfig.getString(KeyConstant.MONGO_USER_PASSWORD);
             this.database = writerSliceConfig.getString(KeyConstant.MONGO_DB_NAME);
             this.authDb = writerSliceConfig.getString(KeyConstant.MONGO_AUTHDB, database);
-            if(!Strings.isNullOrEmpty(userName) && !Strings.isNullOrEmpty(password)) {
-                this.mongoClient = MongoUtil.initCredentialMongoClient(this.writerSliceConfig,userName,password,authDb);
-            } else {
-                this.mongoClient = MongoUtil.initMongoClient(this.writerSliceConfig);
-            }
+            this.mongoClient = MongoUtil.createMongoClient(this.writerSliceConfig, userName, password, authDb);
             this.collection = writerSliceConfig.getString(KeyConstant.MONGO_COLLECTION_NAME);
             this.batchSize = BATCH_SIZE;
             this.mongodbColumnMeta = JSON.parseArray(writerSliceConfig.getString(KeyConstant.MONGO_COLUMN));
